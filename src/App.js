@@ -15,13 +15,17 @@ class App extends React.Component {
           { id: '0', name: 'C++ Basics', description: 'Процедурное программирование на языке C++' },
           { id: '1', name: 'C++ OOP', description: 'Объектно-ориентированное программирование на C++' },
           { id: '2', name: 'Windows via C/C++', description: 'Разработка настольных Windows-приложений на C/C++' },
+          { id: '3', name: 'Летят две стаи напильников, одна на север, другая на восток', description: 'Сколько будет стоить килограмм гвоздей, если пика козырь' },
         ]
     }
+  removePost = (id) => {
+    this.setState({ programs: this.state.programs.filter(program => program.id != id) });
+  }
   render() {
     return (
       <div className="App">
         <Header />
-        <PostList programs={this.state.programs} />
+        <PostList programs={this.state.programs} removePost={this.removePost} />
         <Hello />
         <Form />
         <Range />
